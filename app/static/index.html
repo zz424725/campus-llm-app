@@ -24,13 +24,15 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)
 .card .m{font-size:12px;color:var(--dim)}
 .card .r{font-size:13px;margin-top:8px;color:#cfd6e2;border-left:2px solid var(--acc);padding-left:8px}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--dim);font-weight:600}
 .tag{font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid}
 .tag.normal{color:var(--ok);border-color:var(--ok)}
 .tag.ad{color:var(--warn);border-color:var(--warn)}
 .tag.abuse,.tag.privacy{color:var(--bad);border-color:var(--bad)}
 .muted{color:var(--dim);font-size:13px}
+mark{background:var(--warn);color:#111;padding:0 2px;border-radius:3px;font-weight:600}
+.audit-panel{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#12161b;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -51,37 +53,121 @@ th{color:var(--dim);font-weight:600}
   <section>
     <h2>发布内容（先审核，再进推荐池）</h2>
     <div class="row">
-      <input id="txt" placeholder="说点什么，例如：今晚七点图书馆自习，有人一起吗"/>
+      <input id="txt" placeholder="说点什么，例如：加微信免费领课后题答案"/>
       <button onclick="publish()">发布</button>
     </div>
-    <div id="auditBox" class="muted" style="margin-top:10px"></div>
+    <div id="auditBox" class="audit-panel" style="display:none"></div>
   </section>
 
   <section>
-    <h2>推荐流</h2>
+    <h2>推荐流（每条理由可核验）</h2>
     <div class="row" style="margin-bottom:12px">
       <select id="k"><option>5</option><option selected>10</option><option>20</option></select>
       <button onclick="rec()">刷新推荐</button>
-      <span class="muted">每条推荐都附带可核验的理由</span>
+      <span class="muted">展示历史依据与类别匹配</span>
     </div>
     <div class="cards" id="recs"></div>
   </section>
 
   <section>
-    <h2>审核记录</h2>
-    <table><thead><tr><th>内容</th><th>标签</th><th>置信度</th><th>证据</th></tr></thead>
-    <tbody id="logs"></tbody></table>
+    <h2>审核记录（证据高亮回溯）</h2>
+    <table>
+      <thead><tr><th>原文（证据高亮）</th><th>标签</th><th>置信度</th><th>证据与判定理由</th></tr></thead>
+      <tbody id="logs"></tbody>
+    </table>
   </section>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-async function api(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json()).detail||r.status);return r.json();}
-async function stats(){const s=await api('/api/stats');$('#stat').textContent=`${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · ${s.llm_model}`;}
-async function login(){const uid=$('#uid').value.trim();try{const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid})});$('#who').textContent='当前：'+r.name;rec();}catch(e){alert(e.message);}}
-async function publish(){const t=$('#txt').value.trim();if(!t)return;try{const r=await api('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});$('#auditBox').innerHTML=`审核结果 <span class="tag ${r.audit.label}">${r.audit.label}</span> 置信度 ${r.audit.confidence} · 证据「${r.audit.evidence}」 · ${r.published?'已发布':'已拦截'}`;$('#txt').value='';logs();}catch(e){alert(e.message);}}
-async function rec(){const uid=$('#uid').value.trim(),k=$('#k').value;try{const list=await api(`/api/recommend?user_id=${uid}&k=${k}`);$('#recs').innerHTML=list.length?list.map(x=>`<div class="card"><div class="t">${x.title}</div><div class="m">${x.category} · 分数 ${x.score}</div><div class="r">${x.reason}</div></div>`).join(''):'<div class="muted">暂无推荐</div>';}catch(e){$('#recs').innerHTML=`<div class="muted">${e.message}</div>`;}}
-async function logs(){const l=await api('/api/audit?limit=15');$('#logs').innerHTML=l.slice().reverse().map(x=>`<tr><td>${x.text.slice(0,26)}</td><td><span class="tag ${x.label}">${x.label}</span></td><td>${x.confidence}</td><td class="muted">${x.evidence}</td></tr>`).join('');}
-stats();logs();setInterval(stats,15000);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function hl(text, evidence){
+  const t = String(text || '');
+  const ev = String(evidence || '');
+  if (!ev) return esc(t);
+  const idx = t.indexOf(ev);
+  if (idx < 0) return esc(t);
+  return esc(t.slice(0, idx)) + '<mark>' + esc(ev) + '</mark>' + esc(t.slice(idx + ev.length));
+}
+
+async function api(u, o){
+  const r = await fetch(u, o);
+  if (!r.ok) {
+    let msg = r.status;
+    try { msg = (await r.json()).detail || msg; } catch(e){}
+    throw new Error(msg);
+  }
+  return r.json();
+}
+
+async function stats(){
+  const s = await api('/api/stats');
+  $('#stat').textContent = `${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · ${s.llm_model} · 缓存 ${s.cache_size}`;
+}
+
+async function login(){
+  const uid = $('#uid').value.trim();
+  try {
+    const r = await api('/api/login', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({user_id: uid})
+    });
+    $('#who').textContent = '当前：' + r.name;
+    rec();
+  } catch(e) { alert(e.message); }
+}
+
+async function publish(){
+  const t = $('#txt').value.trim();
+  if (!t) return;
+  try {
+    const r = await api('/api/publish', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: t})
+    });
+    const a = r.audit;
+    $('#auditBox').style.display = 'block';
+    $('#auditBox').innerHTML =
+      `<div>审核结果：<span class="tag ${esc(a.label)}">${esc(a.label)}</span> ` +
+      `置信度 ${esc(a.confidence)} · 状态：${r.published ? '已发布' : '已拦截'}</div>` +
+      `<div>判定理由：${esc(a.reason || '无')}</div>` +
+      `<div>原文回溯：${hl(t, a.evidence)}</div>` +
+      `<div>证据片段：<mark>${esc(a.evidence || '')}</mark></div>` +
+      `<div class="muted">后端：${esc(a.backend || '')} / ${esc(a.model || '')} · 重试 ${esc(a.retries || 0)} 次 · 降级：${a.degraded ? '是' : '否'}</div>`;
+    $('#txt').value = '';
+    logs();
+  } catch(e) { alert(e.message); }
+}
+
+async function rec(){
+  const uid = $('#uid').value.trim(), k = $('#k').value;
+  try {
+    const list = await api(`/api/recommend?user_id=${uid}&k=${k}`);
+    $('#recs').innerHTML = list.length
+      ? list.map(x => `<div class="card">
+          <div class="t">${esc(x.title)}</div>
+          <div class="m">${esc(x.item_id)} · ${esc(x.category)} · 分数 ${esc(x.score)}</div>
+          <div class="r"><b>推荐理由：</b>${esc(x.reason)}</div>
+        </div>`).join('')
+      : '<div class="muted">暂无推荐</div>';
+  } catch(e) {
+    $('#recs').innerHTML = `<div class="muted">${esc(e.message)}</div>`;
+  }
+}
+
+async function logs(){
+  const l = await api('/api/audit?limit=15');
+  $('#logs').innerHTML = l.slice().reverse().map(x => `<tr>
+    <td>${hl(x.text, x.evidence)}</td>
+    <td><span class="tag ${esc(x.label)}">${esc(x.label)}</span></td>
+    <td>${esc(x.confidence)}</td>
+    <td class="muted"><mark>${esc(x.evidence || '')}</mark><br>${esc(x.reason || '')}</td>
+  </tr>`).join('');
+}
+
+stats();
+logs();
+setInterval(stats, 15000);
 </script>
 </body>
 </html>

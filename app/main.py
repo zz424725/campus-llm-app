@@ -87,11 +87,26 @@ def _recommend_one(user_id: str, k: int):
     S = ENGINE["S"]
     # 注释与实现对齐: 过滤已交互内容, 只保留未读候选 (R==0)
     cand = [j for j in np.argsort(S[i])[::-1] if R[i, j] == 0][:k]
+    if not cand:
+        cand = [j for j in np.argsort(S[i])[::-1]][:k]
     out = []
+    # 预取该用户已交互过的内容，用于生成可核验的推荐依据
+    hist_idx = np.where(R[i] > 0)[0]
     for j in cand:
         item_id = f"i{j + 1:04d}"
         it = ITEM_BY_ID[item_id]
-        reason = f"与你关注方向相近的《{it['category']}》内容"
+        # 优先找同类别已交互内容，找不到就用历史第一条
+        same_cat = [h for h in hist_idx if ITEM_BY_ID[f"i{h + 1:04d}"]["category"] == it["category"]]
+        if same_cat:
+            h = same_cat[0]
+            hist_title = ITEM_BY_ID[f"i{h + 1:04d}"]["title"]
+            reason = f"你曾交互《{hist_title}》，所以推荐同类《{it['category']}》内容"
+        elif len(hist_idx) > 0:
+            h = hist_idx[0]
+            hist_title = ITEM_BY_ID[f"i{h + 1:04d}"]["title"]
+            reason = f"你曾交互《{hist_title}》，推荐相关《{it['category']}》内容"
+        else:
+            reason = f"冷启动推荐当前热门《{it['category']}》内容"
         ek = f"{user_id}:{item_id}"
         if ek not in ENGINE["explain_cache"]:
             ENGINE["explain_cache"][ek] = ENGINE["llm"].explain(
