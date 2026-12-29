@@ -46,7 +46,7 @@ def build_text_matrix(texts):
     X = np.zeros((len(texts), len(vocab)), dtype=np.float32)
     for i, t in enumerate(texts):
         for c in t["text"]:
-            X[i, vocab[c]] += 1.0
+            X[i, vocab[c]] = 1.0
     labels = sorted({t["label"] for t in texts})
     y = np.array([labels.index(t["label"]) for t in texts])
     return X, y, vocab, labels
