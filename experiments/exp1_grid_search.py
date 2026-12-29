@@ -1,4 +1,4 @@
-"""必做1: 逻辑回归 L2 网格搜索 + K-Means 轮廓系数搜索, 固定随机种子."""
+
 import json
 import os
 import sys
