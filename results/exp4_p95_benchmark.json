@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "n_requests": 120,
+  "warm_precompute_score_ms": 0.639,
+  "before": {
+    "read_matrix_p95_ms": 0.002,
+    "recommend_calc_p95_ms": 0.822,
+    "postprocess_llm_p95_ms": 0.143,
+    "total_p95_ms": 0.915
+  },
+  "after": {
+    "read_matrix_p95_ms": 0.001,
+    "recommend_calc_p95_ms": 0.0,
+    "cache_lookup_p95_ms": 0.0,
+    "postprocess_llm_p95_ms": 0.059,
+    "total_p95_ms": 0.06
+  }
+}
