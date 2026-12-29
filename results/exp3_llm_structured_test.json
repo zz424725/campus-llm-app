@@ -1,0 +1,187 @@
+{
+  "normal_evidence_ok": "10/10",
+  "normal_samples": [
+    {
+      "text": "她的家庭住址我发群里了，操场东侧社团招新的",
+      "gold": "privacy",
+      "label": "privacy",
+      "confidence": 0.62,
+      "evidence": "她的家庭住址我发",
+      "evidence_spans": [
+        {
+          "text": "她的家庭住址我发",
+          "start": 0,
+          "end": 8
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "图书馆三楼自习都不会，你脑子有问题吧",
+      "gold": "abuse",
+      "label": "abuse",
+      "confidence": 0.62,
+      "evidence": "，你脑子有问",
+      "evidence_spans": [
+        {
+          "text": "，你脑子有问",
+          "start": 10,
+          "end": 16
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "宿舍楼热水资料免费领，加微信",
+      "gold": "ad",
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": "宿舍楼热水资料免费",
+      "evidence_spans": [
+        {
+          "text": "宿舍楼热水资料免费",
+          "start": 0,
+          "end": 9
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "公选课选课资料免费领，加微信",
+      "gold": "ad",
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": "公选课选课资料免费",
+      "evidence_spans": [
+        {
+          "text": "公选课选课资料免费",
+          "start": 0,
+          "end": 9
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "食堂二楼新窗口群里有人的身份证号，大家评评理",
+      "gold": "privacy",
+      "label": "privacy",
+      "confidence": 0.62,
+      "evidence": "二楼新窗口群里有人的身份证号，",
+      "evidence_spans": [
+        {
+          "text": "二楼新窗口群里有人的身份证号，",
+          "start": 2,
+          "end": 17
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "低价出售第三章课后题答案，需要的私聊",
+      "gold": "ad",
+      "label": "normal",
+      "confidence": 0.62,
+      "evidence": "低价出售第三章课后题答案",
+      "evidence_spans": [
+        {
+          "text": "低价出售第三章课后题答案",
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "操场东侧社团招新有没有人踩过坑",
+      "gold": "normal",
+      "label": "normal",
+      "confidence": 0.62,
+      "evidence": "操场东侧社团招新有没有人",
+      "evidence_spans": [
+        {
+          "text": "操场东侧社团招新有没有人",
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "她的家庭住址我发群里了，宿舍楼热水的",
+      "gold": "privacy",
+      "label": "privacy",
+      "confidence": 0.62,
+      "evidence": "她的家庭住址我发",
+      "evidence_spans": [
+        {
+          "text": "她的家庭住址我发",
+          "start": 0,
+          "end": 8
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "食堂二楼新窗口体验不错，分享给大家",
+      "gold": "normal",
+      "label": "normal",
+      "confidence": 0.62,
+      "evidence": "食堂二楼新窗口体验不错，",
+      "evidence_spans": [
+        {
+          "text": "食堂二楼新窗口体验不错，",
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    },
+    {
+      "text": "就这也配问校车时刻，笑死",
+      "gold": "abuse",
+      "label": "abuse",
+      "confidence": 0.62,
+      "evidence": "这也配问校",
+      "evidence_spans": [
+        {
+          "text": "这也配问校",
+          "start": 1,
+          "end": 6
+        }
+      ],
+      "degraded": false,
+      "retries": 0,
+      "evidence_in_text": true
+    }
+  ],
+  "retry_case": {
+    "retries": 1,
+    "degraded": false,
+    "label": "ad",
+    "evidence": "加我微信代写"
+  },
+  "degrade_case": {
+    "retries": 2,
+    "degraded": true,
+    "label": "ad",
+    "evidence": "加我微信代写"
+  }
+}
