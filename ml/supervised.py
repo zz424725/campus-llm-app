@@ -37,7 +37,7 @@ class LogisticRegression:
             P = _softmax(X @ self.w_ + self.b_)
             err = P - Y
             # 权重衰减项保证参数不会无限增长
-            self.w_ -= self.lr * (X.T @ err + self.l2 * self.w_)
+            self.w_ -= self.lr * (X.T @ err / n + self.l2 * self.w_)
             self.b_ -= self.lr * err.mean(axis=0)
         return self
 
