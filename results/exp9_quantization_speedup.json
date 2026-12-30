@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "model_size": {
+    "fp32_bytes": 24320,
+    "fp16_bytes": 12160,
+    "int8_bytes": 6080,
+    "int8_compression_ratio": 4.0
+  },
+  "accuracy": {
+    "mf_fp32_p@10": 0.1781,
+    "mf_fp32_r@10": 0.5876,
+    "mf_int8_dequant_p@10": 0.1778,
+    "mf_int8_dequant_r@10": 0.5866,
+    "mf_int8_rank_p@10": 0.1778
+  },
+  "latency_ms": {
+    "score_fp32_ms": 0.2215,
+    "score_int8_dequant_ms": 0.0129,
+    "topk_sort_fp32_ms": 0.1841,
+    "topk_sort_int8_ms": 0.3939,
+    "linear_fp32_ms": 0.3638,
+    "linear_int8_dequant_ms": 0.3112,
+    "linear_fp16_ms": 20.4201
+  }
+}
