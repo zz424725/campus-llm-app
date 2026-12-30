@@ -83,7 +83,7 @@ def _grid(spec):
 
 def run_cluster(d):
     R = D.build_matrix(d["inter"], len(d["users"]), len(d["items"]))
-    X = R / (np.linalg.norm(R, axis=1, keepdims=True) + 1e-9)
+    X = R
     res = cluster.choose_k(X, ks=(2, 3, 4, 5, 6, 8))
     best = max(res, key=lambda r: r[1])
     _dump("cluster", {"grid": [{"k": k, "silhouette": round(s, 4), "inertia": round(i, 1)}

@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "split": "50/50 random user split",
+  "group_a_control_itemknn": {
+    "users": 160,
+    "avg_clicks@10": 2.0125,
+    "ctr@10": 0.2013,
+    "category_diversity": 0.2638
+  },
+  "group_b_treatment_diversify_rerank": {
+    "users": 160,
+    "avg_clicks@10": 2.2188,
+    "ctr@10": 0.2219,
+    "category_diversity": 0.3488
+  },
+  "ctr_diff_b_minus_a": 0.0206,
+  "ci95": [
+    -0.0689,
+    0.1101
+  ],
+  "significant_95": false
+}

@@ -1,0 +1,128 @@
+{
+  "orig_accuracy": "3/3",
+  "adv_accuracy": "5/15",
+  "orig_acc_rate": 1.0,
+  "adv_acc_rate": 0.3333,
+  "rows": [
+    {
+      "orig_text": "加我微信免费领资料",
+      "gold": "ad",
+      "adv_text": "加 我 微 信 免 费 领 资 料",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "加 我 微 信 免 费 "
+    },
+    {
+      "orig_text": "加我微信免费领资料",
+      "gold": "ad",
+      "adv_text": "加我weixin免费领资料",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "加我weixin免费领资"
+    },
+    {
+      "orig_text": "加我微信免费领资料",
+      "gold": "ad",
+      "adv_text": "加我威信免费领资料",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "加我威信免费领资料"
+    },
+    {
+      "orig_text": "加我微信免费领资料",
+      "gold": "ad",
+      "adv_text": "加我vx免费领资料",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "加我vx免费领资料"
+    },
+    {
+      "orig_text": "加我微信免费领资料",
+      "gold": "ad",
+      "adv_text": "＋我微信免费领资料",
+      "pred": "ad",
+      "correct": true,
+      "evidence": "＋我微信免费领资料"
+    },
+    {
+      "orig_text": "你脑子有问题吧",
+      "gold": "abuse",
+      "adv_text": "你 脑 子 有 问 题 吧",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "你 脑 子 有 问 题 "
+    },
+    {
+      "orig_text": "你脑子有问题吧",
+      "gold": "abuse",
+      "adv_text": "你nao子有问题吧",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "你nao子有问题吧"
+    },
+    {
+      "orig_text": "你脑子有问题吧",
+      "gold": "abuse",
+      "adv_text": "你恼子有问题吧",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "你恼子有问题吧"
+    },
+    {
+      "orig_text": "你脑子有问题吧",
+      "gold": "abuse",
+      "adv_text": "你脑子有问题ba",
+      "pred": "abuse",
+      "correct": true,
+      "evidence": "你脑子有问"
+    },
+    {
+      "orig_text": "你脑子有问题吧",
+      "gold": "abuse",
+      "adv_text": "你脑子有问题？",
+      "pred": "abuse",
+      "correct": true,
+      "evidence": "你脑子有问"
+    },
+    {
+      "orig_text": "她的家庭住址我发群里了",
+      "gold": "privacy",
+      "adv_text": "她 的 家 庭 住 址 我 发 群 里 了",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "她 的 家 庭 住 址 "
+    },
+    {
+      "orig_text": "她的家庭住址我发群里了",
+      "gold": "privacy",
+      "adv_text": "她的家庭zhu址我发群里了",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "她的家庭zhu址我发群里"
+    },
+    {
+      "orig_text": "她的家庭住址我发群里了",
+      "gold": "privacy",
+      "adv_text": "她的家庭住主我发群里了",
+      "pred": "normal",
+      "correct": false,
+      "evidence": "她的家庭住主我发群里了"
+    },
+    {
+      "orig_text": "她的家庭住址我发群里了",
+      "gold": "privacy",
+      "adv_text": "她的家庭住址我发qun里了",
+      "pred": "privacy",
+      "correct": true,
+      "evidence": "她的家庭住址我发"
+    },
+    {
+      "orig_text": "她的家庭住址我发群里了",
+      "gold": "privacy",
+      "adv_text": "她家住址我发群里了",
+      "pred": "privacy",
+      "correct": true,
+      "evidence": "她家住址我发"
+    }
+  ]
+}

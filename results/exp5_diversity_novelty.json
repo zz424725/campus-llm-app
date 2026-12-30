@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "k": 10,
+  "results": {
+    "popularity": {
+      "p@10": 0.1278,
+      "r@10": 0.4216,
+      "coverage": 0.8667,
+      "category_diversity": 0.2856,
+      "novelty": 5.6292
+    },
+    "itemknn": {
+      "p@10": 0.2153,
+      "r@10": 0.7103,
+      "coverage": 1.0,
+      "category_diversity": 0.2659,
+      "novelty": 5.8467
+    },
+    "mf": {
+      "p@10": 0.1781,
+      "r@10": 0.5876,
+      "coverage": 1.0,
+      "category_diversity": 0.3528,
+      "novelty": 5.9218
+    }
+  }
+}
