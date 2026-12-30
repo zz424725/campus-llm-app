@@ -59,3 +59,40 @@ docs/实验任务书.md   任务书源文件
 - 报告中出现的每个数字，都应能由 `reports/` 下对应脚本与随机种子复现。
 - 代码中若干处实现与注释不一致，属于项目任务的一部分，请自行定位并在报告中说明修正依据。
 - 本项目数据全部由 `scripts/gen_data.py` 合成，禁止替换为公开数据集冒充自建数据。
+
+## 5. 本项目完成内容与结果
+
+- 修正 8 处注释与实现不一致：
+  - K-Means 去行归一化：k=2 轮廓系数 0.1432 → 0.2619（多 seed 最优 0.2633）
+  - 逻辑回归梯度除以 n：Macro-F1 0.8311 → 0.8999
+  - 文本特征按注释改为二元特征
+  - SocialMF 社交正则梯度符号修正：P@10 0.1422 → 0.195，冷启动 0.01 → 0.03；加社交初始化/ItemKNN 兜底后冷启动 0.045
+  - 大模型证据抽取改原文定位 + 重试/降级：回溯率 96/200 → 200/200
+  - 推荐候选过滤修正 + 预计算评分矩阵 + 缓存 + 批处理 + 兜底：P95 0.915ms → 0.06ms
+  - 推荐理由展示历史依据，审核证据在原文高亮回溯
+- 选做实验：冷启动策略、多样性/新颖性、A/B 测试、LightGCN 简化版、对抗鲁棒性、INT8 量化、移动端与无障碍适配。
+
+## 6. 实验复现脚本
+
+```bash
+python experiments/exp1_grid_search.py
+python experiments/plot_exp1.py
+python experiments/exp2_socialmf_coldstart.py
+python experiments/exp3_llm_structured_test.py
+python experiments/exp4_p95_benchmark.py
+python experiments/exp5_diversity_novelty.py
+python experiments/exp6_ab_test.py
+python experiments/exp7_gnn_recommend.py
+python experiments/exp8_adversarial_moderation.py
+python experiments/exp9_quantization_speedup.py
+```
+
+## 7. 文档与报告材料
+
+- 不一致清单：`docs/inconsistencies.md`
+- 实验日志：`docs/experiment_log.md`
+- 系统设计：`docs/architecture.md`、`docs/api.md`
+- 数据说明：`docs/data_card.md`、`docs/data_description.md`
+- 大模型后端：`docs/llm_backends.md`
+- 答辩问答：`docs/defense_qa.md`
+- 选做记录：`docs/optional_coldstart.md`、`docs/optional_diversity.md`、`docs/optional_ab_test.md`、`docs/optional_gnn.md`、`docs/optional_adversarial.md`、`docs/optional_quantization.md`、`docs/optional_accessibility.md`
